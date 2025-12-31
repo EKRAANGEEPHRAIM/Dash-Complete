@@ -1,0 +1,17 @@
+<h2>Users List</h2>
+
+@if (users$ | async; as users) {
+
+  <ul>
+    @for (user of users; track user.id) {
+      <li>
+        {{ user.name }} ({{ user.email }})
+      </li>
+    }
+  </ul>
+
+} @else {
+
+  <p>Loading users...</p>
+
+}
